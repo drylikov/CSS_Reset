@@ -1,4 +1,4 @@
-# The Best CSS Reset of 2024!
+# The Best CSS Reset!
 
 ## Table of contents
 
