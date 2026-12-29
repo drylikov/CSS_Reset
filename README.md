@@ -1,121 +1,137 @@
-# The Best CSS Reset!
+# css_reset.css
 
-## Table of contents
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CSS](https://img.shields.io/badge/CSS-reset-1572B6)](css_reset.css)
 
-- [Table of content](#table-of-content)
-- [Box sizing](#box-sizing)
-- [Margin and padding](#margin-and-padding)
-- [List decoration](#list-decoration)
-- [Scroll behavior](#scroll-behavior)
-- [Link underline](#link-underline)
-- [Image and videos](#image-and-video-settings)
-- [Inputs](#inputs)
-- [Prefers reduced motion](#prefers-reduced-motion)
-- [The Body and HTML](#the-body-and-the-html-elements)
-  
-## Box sizing
-```css
-*, *::before, *::after{
-    box-sizing: border-box; 
-}
+A surgical, accessibility-first CSS reset for the modern web. One file, zero dependencies, ~1 KB: it removes user-agent inconsistency, keeps the defaults that carry meaning, and never fights the platform.
+
+## Philosophy
+
+- **Surgical, not blanket.** Zero only what fights you; keep UA defaults that carry meaning.
+- **Accessibility is a default, not a feature.** Reduced motion, opted-out lists, untouched focus styles.
+- **Progressive enhancement.** Newer properties degrade silently in older browsers.
+- **Unopinionated.** No colors, fonts, spacing scale or component styles — that is your layer.
+
+## Quick start
+
+Copy `css_reset.css` into your project and load it **before** your own styles:
+
+```html
+<link rel="stylesheet" href="css_reset.css">
+<link rel="stylesheet" href="styles.css">
 ```
-This sets the percived size of the element in the DOM to include its **border**.
 
-## Margin and padding
+or from CSS:
+
 ```css
-*{
-    margin: 0; 
-    padding: 0; 
-}
+@import url("css_reset.css");
 ```
-Because some HTMl elements have default margins and paddings on them, this sets the default margin and padding behavior to **0**.
 
-## List decoration
+## What's inside
+
+### 1 · Box sizing
+
 ```css
-ul[role='list'], ol[role='list']{
-    list-style: none; 
-}
+*, *::before, *::after { box-sizing: border-box; }
 ```
-For all **ordered** and **unordered lists**, turn off the **decoration** (the number and dots).
 
-## Scroll behavior 
+Borders and padding count into the declared width — the only sane box model.
+
+### 2 · Document
+
 ```css
-html:focus-within{
-    scroll-behavior: smooth; 
-}
+html { text-size-adjust: none; scrollbar-gutter: stable; }
+body { min-height: 100svh; line-height: 1.5; }
 ```
-Set the **scroll behavior** of all scrollable elements to **smooth**.
 
-## Link underline
+No mobile text inflation, no horizontal jump when scrollbars appear, full-height body that survives mobile URL bars (`100vh` fallback included), readable prose leading.
+
+### 3 · Margins, surgically
+
 ```css
-a:not([class]){
-    text-decoration-skip-ink: auto; 
-}
+body, h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin-block-end: 0; }
+ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
 ```
-Make the **link underlines** and **normal underlines** skip the **"hooky"** letters and symbols (q, y, j, g). Makes them look more natural.
 
-## Image and video settings
-- ### Responsiveness
-  ```css
-  img, picture, svg, video, canvas{
-    max-width: 100%;
-    height: auto;
-  }
-  ```
-  Images aren't **repsonsive by default**, and they become by setting this. **Magic**.
-- ### Inline images
-  ```css
-  img, picture, svg, video, canvas{
-    vertical-align: middle; 
-  }
-  ```
-  This sets the **inline immages** to align with the text next to them.
-- ### Font on images _? (stay with me)_
-  ```css
-  img, picture, svg, video, canvas{
-    font-style: italic; 
-  }
-  ```
-  In the case an images **doesn't load**, setting and alternative text that explains the image and that is **italic** tells the user.
-- ### Backroung images
-  ```css
-  img, picture, svg, video, canvas{
-    background-repeat: no-repeat; 
-    background-size: cover;
-  }
-  ```
-  If you want to set an image as a **background** but the _connection is slow_, a **worse quality image** will load first, while the real one loads.
+Trailing margins go away so you own the rhythm; start-margins keep prose breathing. Lists marked `role="list"` lose markers *and* indent; semantic lists keep both.
 
-## Inputs
+### 4 · Typography
+
 ```css
-input, button, textarea, select{
-  font: inherit; 
-}
-  ```
-Make these elements **inherit fonts** from parent elements.
-
-## Prefers reduced motion 
-```css
-@media (prefers-reduced-motion: reduce){
-    html:focus-within {
-        scroll-behavior: auto;
-    }
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-        transition: none;
-    }
-}
+h1, h2, h3, h4, button, input, label { line-height: 1.1; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; overflow-wrap: break-word; }
+a:not([class]) { color: currentColor; text-decoration-skip-ink: auto; }
 ```
-Simply put, this turns off **animations** for people who don't want to see them. (The only usecase for _**!important**_)
 
-## The Body and The HTML elements
+Tight leading for headings and controls, balanced headlines, no orphan words, long strings wrap, unclassed links inherit color with descender-aware underlines.
+
+### 5 · Media
+
 ```css
-body, html{
-    height: 100%; 
-    scroll-behavior: smooth; 
-}
+img, picture, svg, video, canvas { display: block; max-width: 100%; height: auto; }
 ```
-This makes the elements full screen while keeping the scrolling smooth.
+
+Responsive by default, intrinsic ratio preserved, no inline baseline gap. Inline icons override `display` in the component — the reset stays out of your way.
+
+### 6 · Forms
+
+```css
+input, button, textarea, select { font: inherit; }
+::file-selector-button { font: inherit; }
+textarea:not([rows]) { min-height: 10em; }
+```
+
+Controls speak your typography, including the file-picker button; row-less textareas are usable out of the box.
+
+### 7 · Anchors
+
+```css
+:target { scroll-margin-block: 5ex; }
+```
+
+Jump-linked sections land below sticky headers instead of under them.
+
+### 8 · Motion
+
+```css
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { /* collapse animations & transitions */ }
+```
+
+Smooth scrolling only for users who haven't asked for reduced motion; with `reduce`, authored motion collapses to a single frame.
+
+## Changed in v2.0.0 (2026)
+
+**Breaking vs the 2024 edition**
+
+- Blanket `* { margin: 0; padding: 0 }` → surgical margin removal + opted-out lists.
+- `body, html { height: 100% }` → `min-height: 100svh` on body, with `100vh` fallback.
+- `html:focus-within { scroll-behavior: smooth }` → smooth scroll gated behind `prefers-reduced-motion: no-preference`.
+
+**Removed (myths, not features)**
+
+- `font-style: italic` on media — styling alt text is an author decision.
+- `background-repeat` / `background-size` on media — a replaced element without `background-image` paints nothing; the "low-quality placeholder on slow connections" story never worked.
+
+**Added**
+
+- `text-size-adjust`, `scrollbar-gutter`, `text-wrap: balance/pretty`, `overflow-wrap`, `::file-selector-button`, `textarea:not([rows])`, `:target` scroll margin, `color: currentColor` for unclassed links.
+
+## Browser support
+
+Everything here is Baseline widely available; `text-wrap: pretty` and `scrollbar-gutter` lag in older Safari. Unknown properties and values are ignored by definition, so elsewhere the reset degrades to a clean classic reset. No polyfills, no build step.
+
+## What this reset deliberately does not do
+
+- No `cursor: pointer`, no `color-scheme`, no font stacks, no spacing scale — opinionated layers belong in your design system.
+- Never removes `:focus-visible` outlines.
+- Never restyles semantic lists, tables, quotes or code beyond margins.
+
+## Contributing
+
+Issues and PRs welcome. Keep the file dependency-free, commented and unopinionated: every rule needs a reason in a comment or in this README.
+
+## License
+
+[MIT](./LICENSE) © [Denis Rylikov](https://github.com/drylikov)
