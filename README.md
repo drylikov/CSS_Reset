@@ -2,6 +2,7 @@
 
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
 <a href="css_reset.css"><img src="https://img.shields.io/badge/CSS-reset-1572B6?logo=css3&logoColor=white" alt="CSS: reset"></a>
+<a href="https://github.com/drylikov/CSS_Reset/actions/workflows/ci.yml"><img src="https://github.com/drylikov/CSS_Reset/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 
 A lightweight, zero-dependency CSS reset stylesheet that removes inconsistent browser defaults while respecting accessibility preferences.
 
